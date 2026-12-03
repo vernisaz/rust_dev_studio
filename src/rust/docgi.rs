@@ -1761,7 +1761,7 @@ impl PageOps for PageFile {
                   hint:Some("Change case to upper"), icon:None,short:Some("^U")},
                 Menu::MenuItem{title:"snake_".to_string(), link:"javascript:snake()".to_string(),
                   hint:Some("Change style to snake"), icon:None,short:None},
-                Menu::MenuItem{title:"cameL".to_string(), link:"javascript:camel()".to_string(),
+                Menu::MenuItem{title:"caMel".to_string(), link:"javascript:camel()".to_string(),
                   hint:Some("Change style to Camel"), icon:None,short:None},
                 Menu::MenuItem{title:"UTF-16 surrogate".to_string(), link:"javascript:utf16()".to_string(),
                   hint:Some("Unicode 32 bit hex to two 16 bit surrogates"), icon:None,short:None},

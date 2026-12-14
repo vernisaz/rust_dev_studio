@@ -4,7 +4,7 @@ home=HOME:env
 winhome=USERPROFILE:env
 #windrive=HOMEDRIVE:env
 
-version=1.56.00
+version=1.56.10
 
 include(cfg.7b) # created by the install
 
@@ -49,8 +49,10 @@ zip [${~cwd~}]?",${~cwd~})
 	zip(${distro dir}${~/~}rds-${version}.zip,
 	-A'the file reflects the latest changes' ${rds}/What's New.txt,
     "What's New in ${version}
-
-- Cross reference covers more Rust elements",
+    
+- Added reload all tabs useful in a case of bulk updates
+- Added a small delay before scrolling to the end of the terminal out
+  preventing exceeding scrolling of a big output",
 	-E ${rds}/rds${script ext},
 	script,
     -A ${rds}/cfg.7b,

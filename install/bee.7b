@@ -4,7 +4,7 @@ home=HOME:env
 winhome=USERPROFILE:env
 #windrive=HOMEDRIVE:env
 
-version=1.56.10
+version=1.56.15
 
 include(cfg.7b) # created by the install
 
@@ -50,9 +50,7 @@ zip [${~cwd~}]?",${~cwd~})
 	-A'the file reflects the latest changes' ${rds}/What's New.txt,
     "What's New in ${version}
     
-- Added reload all tabs useful in a case of bulk updates
-- Added a small delay before scrolling to the end of the terminal out
-  preventing exceeding scrolling of a big output",
+- Updated RustBee",
 	-E ${rds}/rds${script ext},
 	script,
     -A ${rds}/cfg.7b,

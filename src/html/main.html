@@ -90,6 +90,7 @@
             </div>
         </div>
     </main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <div class="form-popup" id="fileForm">
         <div class="form-container">
             <div class="form-header">
@@ -529,6 +530,7 @@
           const currentTab = document.querySelector('input[name="tabs"]:checked')
           if (currentTab) {
              saveData(currentTab.id, null, FORMAT_ON_SAVE?() => {reloadCurrent(currentTab)}: null)
+             showToast('saved')
           }
       }
       
@@ -1014,7 +1016,7 @@
                                        <pre id="diff-${path}"></pre><hr>`
                 if (jsonres.status == 'Success' && jsonres.entries.length > 0)
                     for (e of jsonres.entries) {
-                        historyDiv.innerHTML += `<div><a target="rds_email" href="mailto:${e.email}?subject=Re:%20${e.message}">${e.author}</a> on <i>${e.date}</i></div>
+                        historyDiv.innerHTML += `<div><a target="rds_email" href="mailto:${e.email}?subject=Re:%20${e.message}">${e.author}</a> on <a href="javascript:copyClbd('${e.commit_hash}')"><i>${e.date}</i></a></div>
                               <div style="font-weight: bold;"><a href="javascript:vcsDiff('${e.commit_hash}')">${e.message}</a>
                               <button style="float: right;margin-left: 1em;" onclick="vcsRevision('${e.commit_hash}','${path}')">Replace</button></div>
                               <pre id="${e.commit_hash}"></pre><hr>`
@@ -1030,6 +1032,20 @@
                 historyDiv.parentElement.show()
             }})
         }
+    }
+    
+    function copyClbd(t) {
+        //navigator.clipboard.writeText(t)
+        const textarea = document.createElement('textarea')
+          textarea.id = 'temp_element'
+          textarea.style.height = 0
+          document.body.appendChild(textarea)
+          textarea.value = t
+          const selector = document.querySelector('#temp_element')
+          selector.select()
+          document.execCommand('copy')
+          document.body.removeChild(textarea)
+          showToast('hash coppied')
     }
     
     function vcsDiff(hashid) {

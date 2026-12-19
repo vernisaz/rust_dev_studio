@@ -464,6 +464,27 @@ dt > span:hover {
      .pane {
          overflow-y: auto;
      }
+/* for splash */
+.toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #333;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 6px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.toast.show {
+    opacity: 1;
+    visibility: visible;
+}
 
 @media (prefers-color-scheme: dark) {
   /* Dark theme styles go here */

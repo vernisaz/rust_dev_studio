@@ -548,6 +548,10 @@ dt > span:hover {
           border-color: #2780B7;
     }
     
+    .tabs label, .small_tabs label {
+        background: #5b5b71;
+    }
+    
     label {
         color: #9beafa;
     }

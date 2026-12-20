@@ -4,7 +4,7 @@ home=HOME:env
 winhome=USERPROFILE:env
 #windrive=HOMEDRIVE:env
 
-version=1.56.15
+version=1.56.20
 
 include(cfg.7b) # created by the install
 
@@ -50,7 +50,7 @@ zip [${~cwd~}]?",${~cwd~})
 	-A'the file reflects the latest changes' ${rds}/What's New.txt,
     "What's New in ${version}
     
-- Updated RustBee",
+- Added a possibility to coppy a commit hash",
 	-E ${rds}/rds${script ext},
 	script,
     -A ${rds}/cfg.7b,

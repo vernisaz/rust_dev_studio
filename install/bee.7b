@@ -48,9 +48,10 @@ zip [${~cwd~}]?",${~cwd~})
 	#assign(ACE Res,~~)
 	zip(${distro dir}${~/~}rds-${version}.zip,
 	-A'the file reflects the latest changes' ${rds}/What's New.txt,
-    "What's New in ${version}
+    "What's New in the ${version}
     
-- Added a possibility to coppy a commit hash",
+– Added a feedback - the file has been saved
+- Added a possibility to copy a commit hash",
 	-E ${rds}/rds${script ext},
 	script,
     -A ${rds}/cfg.7b,

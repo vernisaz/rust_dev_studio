@@ -1414,6 +1414,32 @@
         }
     }
     
+    function comment() {
+        const editor_tab = document.querySelector('input[name="tabs"]:checked')
+        if (editor_tab) {
+            const editor = EDITORS[editor_tab.id].editor
+            const selectedContent = editor.getSelectedText()
+            if (!selectedContent || selectedContent == '')
+                return
+            const range = editor.selection.getRange();
+            let res = selectedContent.replace(/^/gm, editor_tab.id.endsWith('.7b')?"# ":"// ");
+            editor.session.replace(range, res);
+        }
+    }
+    
+    function uncomment() {
+        const editor_tab = document.querySelector('input[name="tabs"]:checked')
+        if (editor_tab) {
+            const editor = EDITORS[editor_tab.id].editor
+            const selectedContent = editor.getSelectedText()
+            if (!selectedContent || selectedContent == '')
+                return
+            const range = editor.selection.getRange();
+            let res = editor_tab.id.endsWith('.7b')?selectedContent.replace(/^# /gm, ''):selectedContent.replace(/^\/\/ /gm, '');
+            editor.session.replace(range, res);
+        }
+    }
+    
     function isAlpha(char) {
         const code = char.charCodeAt(0);
         return (code >= 65 && code <= 90) || (code >= 97 && code <= 122);
